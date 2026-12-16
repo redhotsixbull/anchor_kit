@@ -17,8 +17,11 @@ import '../placement.dart';
 /// the (padded) viewport; because `FloatingOverlay` re-measures every frame, a
 /// floating element that shrinks to fit settles in one extra frame.
 class SizeMiddleware extends Middleware {
+  /// Creates a size middleware that measures against the viewport inset by
+  /// [padding].
   SizeMiddleware({this.padding = 0});
 
+  /// How far inside the viewport's edges the available space stops.
   final double padding;
 
   @override

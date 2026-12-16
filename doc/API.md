@@ -60,7 +60,8 @@ class PositionResult {
 Pushes the floating element away from the anchor by `distance` on the main
 axis, optionally offset by `crossAxis` on the cross axis.
 
-> `Offset4` is a deprecated alias for `OffsetMiddleware`, kept until v0.1.0.
+> `Offset4` is a deprecated alias for `OffsetMiddleware` — see
+> [Deprecated](#deprecated).
 
 Data: none.
 
@@ -157,8 +158,8 @@ FloatingOverlay({
 
 - **`Offset4(distance, {crossAxis})`** — the original name for
   `OffsetMiddleware`, ambiguous with `dart:ui`'s `Offset`. Still exported and
-  still works; scheduled for removal in `0.3.0`. Replace with
-  `OffsetMiddleware(distance, crossAxis: ...)`.
+  still works; its removal is scheduled in [`ROADMAP.md`](ROADMAP.md). Replace
+  with `OffsetMiddleware(distance, crossAxis: ...)`.
 
 ---
 

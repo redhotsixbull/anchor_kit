@@ -12,8 +12,12 @@ import '../middleware.dart';
 ///   * If *neither* side fully fits, we keep whichever side overflows the
 ///     viewport by the least amount (rather than blindly keeping the original).
 class Flip extends Middleware {
+  /// Creates a flip middleware that treats the viewport as [padding] smaller on
+  /// every side.
   Flip({this.padding = 0});
 
+  /// How far inside the viewport's edges the floating element has to stay
+  /// before it counts as overflowing.
   final double padding;
 
   @override

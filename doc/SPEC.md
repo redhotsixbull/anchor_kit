@@ -33,7 +33,8 @@ PositionResult computePosition({anchor, floating, viewport, placement, middlewar
   axis (up/down/left/right by side).
 - `crossAxis` shifts along the perpendicular axis: for vertical placements
   positive = right; for horizontal placements positive = down.
-- `Offset4` is a **deprecated** alias, kept until v0.1.0.
+- `Offset4` is a **deprecated** alias. Until it is removed (scheduled in
+  `doc/ROADMAP.md`) it MUST behave exactly as `OffsetMiddleware` does.
 
 ## 4. Middleware — `Flip`
 

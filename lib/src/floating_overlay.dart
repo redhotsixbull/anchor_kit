@@ -5,6 +5,11 @@ import 'compute_position.dart';
 import 'middleware.dart';
 import 'placement.dart';
 
+/// Builds the floating element of a [FloatingOverlay].
+///
+/// `position` is the resolved [PositionResult] — the placement actually used
+/// and whatever the middleware reported — so the content can adapt to it: point
+/// an arrow the right way, cap its height to the space available.
 typedef FloatingBuilder = Widget Function(
   BuildContext context,
   PositionResult position,
@@ -24,6 +29,7 @@ typedef FloatingBuilder = Widget Function(
 /// / popovers). The barrier is fully transparent and does not block the anchor
 /// from re-opening.
 class FloatingOverlay extends StatefulWidget {
+  /// Creates an overlay anchored to [child].
   const FloatingOverlay({
     super.key,
     required this.isOpen,
@@ -35,10 +41,22 @@ class FloatingOverlay extends StatefulWidget {
     this.onDismiss,
   });
 
+  /// Whether the floating element is currently shown.
   final bool isOpen;
+
+  /// Builds the floating element. See [FloatingBuilder].
   final FloatingBuilder floating;
+
+  /// The anchor: the widget the floating element is positioned against. It is
+  /// always built in place, whether or not the overlay is open.
   final Widget child;
+
+  /// The preferred placement. Middleware may resolve a different one; the
+  /// builder receives the one actually used.
   final Placement placement;
+
+  /// The positioning pipeline, applied in order. Empty by default, which
+  /// leaves the floating element flush against the anchor.
   final List<Middleware> middleware;
 
   /// If true (and [onDismiss] is provided), a transparent full-screen barrier

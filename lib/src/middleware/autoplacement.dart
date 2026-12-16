@@ -16,8 +16,11 @@ import '../placement.dart';
 /// across the chosen side: the offset is re-projected onto each candidate so a
 /// re-placed element keeps the same distance from the anchor.
 class AutoPlacement extends Middleware {
+  /// Creates an auto-placement middleware choosing among [candidates].
   AutoPlacement({this.padding = 0, this.candidates});
 
+  /// How far inside the viewport's edges a candidate has to stay to count as
+  /// fitting.
   final double padding;
 
   /// Placements to consider. When null, the four sides with the current

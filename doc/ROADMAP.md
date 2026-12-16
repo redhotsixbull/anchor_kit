@@ -23,6 +23,14 @@
 - **`Offset4` removal rescheduled to `0.3.0`** (its deprecation message named a
   version that had already shipped) ✅
 
+## v0.2.2 — Current-Flutter housekeeping (shipped)
+
+- **Every public member documented**, kept that way by the
+  `public_member_api_docs` lint ✅
+- **`lib/` stays design-system neutral**, pinned by
+  `design_system_neutral_test.dart`; tests and example moved to
+  `package:material_ui` ✅
+
 ## Next — positioning + interaction
 
 - **Anchor tracking through transforms** — respect `Transform.rotate` / `Transform.scale` on ancestors

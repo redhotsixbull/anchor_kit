@@ -3,15 +3,25 @@ import 'dart:ui';
 import 'middleware.dart';
 import 'placement.dart';
 
+/// The outcome of [computePosition].
 class PositionResult {
+  /// Creates a result. Normally only [computePosition] does.
   const PositionResult({
     required this.offset,
     required this.placement,
     required this.middlewareData,
   });
 
+  /// Top-left of the floating element, in the coordinate space of the `anchor`
+  /// and `viewport` that were passed in.
   final Offset offset;
+
+  /// The placement actually used. Differs from the requested one when a
+  /// middleware such as `Flip` or `AutoPlacement` moved to another side.
   final Placement placement;
+
+  /// What the middleware reported, merged into one map (for instance
+  /// `middlewareData['arrow']`). Empty when none of them wrote anything.
   final Map<String, Object?> middlewareData;
 }
 
@@ -81,6 +91,16 @@ double _mainAxisAlign({
   }
 }
 
+/// Computes where a floating element of size [floating] goes relative to
+/// [anchor].
+///
+/// Pure geometry — no widgets and no `BuildContext` — so it can be unit-tested
+/// or used without `FloatingOverlay`. The element is first placed flush against
+/// the anchor according to [placement]; each entry of [middleware] then adjusts
+/// that result in list order.
+///
+/// [anchor] and [viewport] must be in the same coordinate space; the returned
+/// [PositionResult.offset] is in that space too.
 PositionResult computePosition({
   required Rect anchor,
   required Size floating,

@@ -5,6 +5,16 @@ import 'compute_position.dart';
 import 'middleware.dart';
 import 'placement.dart';
 
+/// Builds the floating element of a [FloatingOverlay].
+///
+/// `position` is the resolved [PositionResult] — the placement actually used
+/// and whatever the middleware reported — so the content can adapt to it: point
+/// an arrow the right way, cap its height to the space available.
+///
+/// The builder also runs once *before* positioning, offstage, so the element
+/// can be measured. That call receives a provisional result: the requested
+/// placement, [Offset.zero], and empty `middlewareData`. Read middleware data
+/// defensively (`position.middlewareData['arrow'] as Map?`), never with `!`.
 typedef FloatingBuilder = Widget Function(
   BuildContext context,
   PositionResult position,
@@ -24,6 +34,7 @@ typedef FloatingBuilder = Widget Function(
 /// / popovers). The barrier is fully transparent and does not block the anchor
 /// from re-opening.
 class FloatingOverlay extends StatefulWidget {
+  /// Creates an overlay anchored to [child].
   const FloatingOverlay({
     super.key,
     required this.isOpen,
@@ -35,10 +46,23 @@ class FloatingOverlay extends StatefulWidget {
     this.onDismiss,
   });
 
+  /// Whether the floating element is currently shown.
   final bool isOpen;
+
+  /// Builds the floating element. See [FloatingBuilder] — including the
+  /// provisional measuring call.
   final FloatingBuilder floating;
+
+  /// The anchor: the widget the floating element is positioned against. It is
+  /// always built in place, whether or not the overlay is open.
   final Widget child;
+
+  /// The preferred placement. Middleware may resolve a different one; the
+  /// builder receives the one actually used.
   final Placement placement;
+
+  /// The positioning pipeline, applied in order. Empty by default, which
+  /// leaves the floating element flush against the anchor.
   final List<Middleware> middleware;
 
   /// If true (and [onDismiss] is provided), a transparent full-screen barrier
@@ -141,10 +165,24 @@ class _FloatingOverlayState extends State<FloatingOverlay> {
       return const SizedBox.shrink();
     }
 
-    final anchorTopLeft = anchorBox.localToGlobal(Offset.zero);
-    final anchorRect = anchorTopLeft & anchorBox.size;
-    final mediaSize = MediaQuery.of(overlayContext).size;
-    final viewport = Rect.fromLTWH(0, 0, mediaSize.width, mediaSize.height);
+    // Position in the Overlay's own coordinate space: the floating element is
+    // a `Positioned` inside it, so global numbers would be off by wherever the
+    // Overlay sits (a side panel, a nested Navigator). The viewport is the
+    // Overlay's area — the floating element cannot be shown outside it anyway.
+    // Before the Overlay has been laid out, fall back to the screen.
+    final overlayBox =
+        Overlay.maybeOf(context)?.context.findRenderObject() as RenderBox?;
+    final Rect anchorRect;
+    final Rect viewport;
+    if (overlayBox != null && overlayBox.hasSize && overlayBox.attached) {
+      anchorRect =
+          anchorBox.localToGlobal(Offset.zero, ancestor: overlayBox) &
+              anchorBox.size;
+      viewport = Offset.zero & overlayBox.size;
+    } else {
+      anchorRect = anchorBox.localToGlobal(Offset.zero) & anchorBox.size;
+      viewport = Offset.zero & MediaQuery.sizeOf(overlayContext);
+    }
 
     final positioned = _MeasureAndPosition(
       anchor: anchorRect,

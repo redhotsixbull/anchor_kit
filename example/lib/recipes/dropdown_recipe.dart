@@ -1,5 +1,5 @@
 import 'package:anchor_kit/anchor_kit.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Recipe: a dropdown menu that dismisses on an outside tap
 /// (`barrierDismissible`).

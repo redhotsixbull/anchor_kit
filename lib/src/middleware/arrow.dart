@@ -8,9 +8,15 @@ import '../middleware.dart';
 /// the floating element's corners. If the floating element is too small to
 /// honour [padding] on both sides, the arrow is centred instead of throwing.
 class Arrow extends Middleware {
+  /// Creates a middleware that positions an arrow [arrowSize] long.
   Arrow({this.padding = 4, this.arrowSize = 8});
 
+  /// The minimum distance kept between the arrow and either end of the edge it
+  /// sits on, so it never lands on a rounded corner.
   final double padding;
+
+  /// The arrow's extent along the edge it sits on — its width for a top/bottom
+  /// placement, its height for a left/right one.
   final double arrowSize;
 
   @override

@@ -14,6 +14,8 @@ import '../middleware.dart';
 /// the logical **start** edge is kept visible (left for LTR, right for RTL via
 /// [rtl]; top for the vertical axis) rather than pinning the far edge.
 class Shift extends Middleware {
+  /// Creates a shift middleware. By default it slides along the main axis
+  /// only, right up to the viewport's edges.
   Shift({
     this.padding = 0,
     this.mainAxis = true,
@@ -21,6 +23,7 @@ class Shift extends Middleware {
     this.rtl = false,
   });
 
+  /// The gap kept between the floating element and the viewport's edges.
   final double padding;
 
   /// Clamp along the axis parallel to the anchor edge. On by default.

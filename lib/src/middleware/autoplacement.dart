@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import '../middleware.dart';
 import '../placement.dart';
+import 'reproject.dart';
 
 /// Chooses the placement with the most room, among [candidates] (default: the
 /// four sides keeping the current alignment). Mirrors Floating UI's
@@ -16,8 +17,11 @@ import '../placement.dart';
 /// across the chosen side: the offset is re-projected onto each candidate so a
 /// re-placed element keeps the same distance from the anchor.
 class AutoPlacement extends Middleware {
+  /// Creates an auto-placement middleware choosing among [candidates].
   AutoPlacement({this.padding = 0, this.candidates});
 
+  /// How far inside the viewport's edges a candidate has to stay to count as
+  /// fitting.
   final double padding;
 
   /// Placements to consider. When null, the four sides with the current
@@ -50,7 +54,7 @@ class AutoPlacement extends Middleware {
 
     Offset offsetFor(Placement p) =>
         state.recompute(p) +
-        _reprojectDelta(priorDelta, state.placement.side, p.side);
+        reprojectDelta(priorDelta, state.placement.side, p.side);
 
     // Keep the current placement only if it is actually one of the candidates
     // and already fits — don't move it needlessly, but never preserve a side
@@ -105,32 +109,6 @@ class AutoPlacement extends Middleware {
         Placement(PlacementSide.bottom, align),
         Placement(PlacementSide.left, align),
       ];
-
-  /// Re-expresses an offset delta (contributed by earlier middleware for the
-  /// `from` side) in terms of the `to` side, so an away-from-anchor gap stays a
-  /// gap after a side change. Mirrors [OffsetMiddleware]'s axis convention:
-  /// `main` is distance away from the anchor, `cross` is the perpendicular nudge
-  /// (+x for vertical sides, +y for horizontal sides).
-  Offset _reprojectDelta(Offset delta, PlacementSide from, PlacementSide to) {
-    if (from == to || delta == Offset.zero) return delta;
-    final (main, cross) = _toAxes(delta, from);
-    return _fromAxes(main, cross, to);
-  }
-
-  (double, double) _toAxes(Offset d, PlacementSide side) => switch (side) {
-        PlacementSide.top => (-d.dy, d.dx),
-        PlacementSide.bottom => (d.dy, d.dx),
-        PlacementSide.left => (-d.dx, d.dy),
-        PlacementSide.right => (d.dx, d.dy),
-      };
-
-  Offset _fromAxes(double main, double cross, PlacementSide side) =>
-      switch (side) {
-        PlacementSide.top => Offset(cross, -main),
-        PlacementSide.bottom => Offset(cross, main),
-        PlacementSide.left => Offset(-main, cross),
-        PlacementSide.right => Offset(main, cross),
-      };
 
   bool _fullyInside(Rect inner, Rect outer) =>
       inner.left >= outer.left &&

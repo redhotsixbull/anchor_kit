@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:anchor_kit/anchor_kit.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../stress/frame_stats.dart';
 

@@ -13,9 +13,16 @@ import '../placement.dart';
 ///     (`top`/`bottom`) positive moves right; for horizontal placements
 ///     (`left`/`right`) positive moves down.
 class OffsetMiddleware extends Middleware {
+  /// Creates an offset of [distance] away from the anchor, nudged by
+  /// [crossAxis] along the anchor's edge.
   OffsetMiddleware(this.distance, {this.crossAxis = 0});
 
+  /// The gap opened between the anchor and the floating element. Negative
+  /// values overlap them.
   final double distance;
+
+  /// The nudge along the anchor's edge: positive is right for a top/bottom
+  /// placement and down for a left/right one.
   final double crossAxis;
 
   @override
@@ -43,5 +50,6 @@ class OffsetMiddleware extends Middleware {
 /// `dart:ui`'s `Offset`.
 @Deprecated('Renamed to OffsetMiddleware. Offset4 will be removed in v0.3.0.')
 class Offset4 extends OffsetMiddleware {
+  /// Creates an [OffsetMiddleware] under its old name.
   Offset4(super.distance, {super.crossAxis});
 }

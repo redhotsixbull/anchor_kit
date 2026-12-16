@@ -3,11 +3,11 @@
 // (`package:flutter/material.dart`, deprecated in Flutter 3.50) nor their
 // standalone successors (`package:material_ui`, `package:cupertino_ui`).
 //
-// `lib/` has never imported one, and this keeps it that way. It matters more
-// since the split: `material_ui`'s widgets are different classes from the
-// framework's, so a positioning library that reached for either would be
-// wrong for the apps on the other side of the migration, and would raise
-// every consumer's minimum Flutter version to do it.
+// `lib/` has never imported one, and this keeps it that way (SPEC §8). It
+// matters more since the split: `material_ui`'s widgets are different classes
+// from the framework's, so a positioning library that reached for either
+// would be wrong for the apps on the other side of the migration, and would
+// raise every consumer's minimum Flutter version to do it.
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';

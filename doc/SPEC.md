@@ -107,6 +107,16 @@ PositionResult computePosition({anchor, floating, viewport, placement, middlewar
   all post-frame `setState`/measurement is `mounted`-guarded; the overlay entry
   and per-frame tracker are torn down on close/dispose.
 
+## 8. Design-system neutrality
+
+- `lib/` MUST NOT import Material or Cupertino — neither
+  `package:flutter/material.dart` / `cupertino.dart` nor `package:material_ui`
+  / `package:cupertino_ui` — and neither may be a runtime dependency.
+  `FloatingOverlay` builds on `package:flutter/widgets.dart` alone and draws
+  nothing of its own, so the package works the same under any design system
+  and does not raise a consumer's minimum Flutter version on a design
+  library's behalf. Pinned by `test/design_system_neutral_test.dart`.
+
 ## Recommended middleware order
 
 `OffsetMiddleware → Flip → Shift → Arrow` — offset first so flip/shift see the

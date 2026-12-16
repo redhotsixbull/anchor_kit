@@ -60,22 +60,31 @@ class PositionResult {
 Pushes the floating element away from the anchor by `distance` on the main
 axis, optionally offset by `crossAxis` on the cross axis.
 
-> `Offset4` is a deprecated alias for `OffsetMiddleware`, kept until v0.1.0.
+> `Offset4` is a deprecated alias for `OffsetMiddleware` — see
+> [Deprecated](#deprecated).
 
 Data: none.
 
 ### `Flip({padding = 0})`
 
 If the current placement's floating rectangle spills outside the
-`viewport.deflate(padding)`, try the opposite side. Falls back to the
-original placement if the flip also overflows.
+`viewport.deflate(padding)`, try the opposite side. If neither side fits,
+keeps whichever overflows less. A gap or nudge from an earlier
+`OffsetMiddleware` moves with the element to the flipped side.
 
 Data: `{'flipped': true}` when a flip actually happened.
 
-### `Shift({padding = 0})`
+### `Shift({padding = 0, mainAxis = true, crossAxis = false, rtl = false})`
 
-Clamps the floating's top-left so the rectangle stays inside
-`viewport.deflate(padding)`.
+Slides the floating element so it stays inside `viewport.deflate(padding)`,
+without changing its side.
+
+- `mainAxis` — clamp along the anchor's edge (horizontal for top/bottom,
+  vertical for left/right). On by default.
+- `crossAxis` — also clamp toward/away from the anchor; this can detach the
+  element from its anchor, so it is off by default.
+- `rtl` — when the element is wider than the space, keep its right edge
+  visible instead of its left.
 
 Data: `{'shift': {'dx': ..., 'dy': ...}}` — how much (may be zero) the
 element was pushed on each axis.
@@ -144,7 +153,12 @@ FloatingOverlay({
   reactively style the floating element.
 - The overlay uses a two-pass measurement (first pass off-screen inside
   `Offstage`) so you can render arbitrarily-sized floating widgets without
-  knowing their dimensions ahead of time.
+  knowing their dimensions ahead of time. That first call gets a provisional
+  `PositionResult` — the requested placement, `Offset.zero`, empty
+  `middlewareData` — so read middleware data with a null check, never `!`.
+- Positions are computed in the `Overlay`'s own coordinate space, and the
+  viewport is the `Overlay`'s area, so an `Overlay` inset from the screen (a
+  side panel, a nested `Navigator`) places the element correctly.
 - Re-positions automatically every frame while open: ancestor scrolling, window
   resize/rotation, or anchor movement.
 - `barrierDismissible` + `onDismiss`: when both are set, a transparent
@@ -157,8 +171,8 @@ FloatingOverlay({
 
 - **`Offset4(distance, {crossAxis})`** — the original name for
   `OffsetMiddleware`, ambiguous with `dart:ui`'s `Offset`. Still exported and
-  still works; scheduled for removal in `0.3.0`. Replace with
-  `OffsetMiddleware(distance, crossAxis: ...)`.
+  still works; its removal is scheduled in [`ROADMAP.md`](ROADMAP.md). Replace
+  with `OffsetMiddleware(distance, crossAxis: ...)`.
 
 ---
 

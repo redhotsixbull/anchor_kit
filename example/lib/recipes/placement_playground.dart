@@ -1,5 +1,5 @@
 import 'package:anchor_kit/anchor_kit.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Recipe: an interactive playground. Nine anchors around the screen, a
 /// placement selector, and flip/shift toggles — the fastest way to feel how

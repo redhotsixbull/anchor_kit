@@ -1,5 +1,5 @@
 import 'package:anchor_kit/anchor_kit.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Recipe: a long dropdown that uses the `SizeMiddleware` to cap its height to
 /// the space available on the chosen side and scroll internally — so it never

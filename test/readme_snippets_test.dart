@@ -2,7 +2,7 @@
 // Nothing here asserts positioning behaviour — that's `anchor_kit_test.dart`.
 // The point is that every API the docs show actually exists with the shown
 // name, arity and types. If a snippet is edited, edit it here too.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:anchor_kit/anchor_kit.dart';
 

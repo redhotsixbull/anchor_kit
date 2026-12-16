@@ -34,6 +34,30 @@ void main() {
       );
     });
 
+    test('doc/API.md carries no version literals', () {
+      // API.md describes the API as it is now. A version in it is either
+      // redundant or, soon enough, wrong: it said `Offset4` was "kept until
+      // v0.1.0" two releases after 0.1.0 shipped, a few screens above a line
+      // scheduling the same removal for a different version. When something
+      // is scheduled, link to doc/ROADMAP.md.
+      final api = File('doc/API.md').readAsStringSync();
+      // Full versions (`0.3.0`), tagged short ones (`v0.3`), and SDK floors
+      // (`Flutter 3.50`) — all of them go stale.
+      final pattern = RegExp(
+        r'\b\d+\.\d+\.(?:\d+|x)\b|\bv\d+\.\d+\b|\b(?:Flutter|Dart|version)\s+\d+\.\d+',
+      );
+      final offenders = <String>[
+        for (final line in api.split('\n'))
+          if (pattern.hasMatch(line)) line.trim(),
+      ];
+      expect(
+        offenders,
+        isEmpty,
+        reason: 'doc/API.md must not name versions — link to doc/ROADMAP.md '
+            'or CHANGELOG.md instead. Offending lines:\n${offenders.join('\n')}',
+      );
+    });
+
     test('CHANGELOG top entry matches pubspec version', () {
       final pubspec = File('pubspec.yaml').readAsStringSync();
       final version = RegExp(r'^version:\s*(\S+)', multiLine: true)

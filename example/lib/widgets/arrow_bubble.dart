@@ -1,5 +1,5 @@
 import 'package:anchor_kit/anchor_kit.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A speech-bubble style container that draws a little arrow pointing back at
 /// the anchor, using the `arrow` middleware data from a [PositionResult].

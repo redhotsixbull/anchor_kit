@@ -1,3 +1,53 @@
+## 0.2.2
+
+Two positioning fixes, plus housekeeping for current Flutter. No API changes.
+
+- **Fixed: `Flip` dropped the gap from an earlier `OffsetMiddleware`.** The
+  flipped position was recomputed from the bare base offset, so with the
+  recommended `[OffsetMiddleware(8), Flip(), …]` a flipped element sat flush
+  against its anchor instead of 8px away, and lost any cross-axis nudge. Flip
+  now carries both over to the new side, as `AutoPlacement` already did.
+- **Fixed: `FloatingOverlay` misplaced its element in an `Overlay` that is not
+  at the screen's origin** (a side panel, a nested `Navigator`). The anchor was
+  measured in screen coordinates and the result applied inside the `Overlay`,
+  so the element landed off by the `Overlay`'s own offset. Positioning now
+  happens in the `Overlay`'s coordinate space, and the viewport is the
+  `Overlay`'s area rather than the whole screen. Overlays at the origin — the
+  usual case — are unaffected.
+- `FloatingBuilder` now documents the provisional result its offstage
+  measuring call receives (requested placement, `Offset.zero`, empty
+  `middlewareData`), and `doc/API.md` describes `Flip`'s least-overflow
+  fallback and `Shift`'s `mainAxis` / `crossAxis` / `rtl` options correctly.
+- **Every declared public member now has a doc comment.** `Placement` and its twelve
+  constants, `PlacementSide` / `PlacementAlign`, `computePosition`,
+  `PositionResult`, `Middleware` / `MiddlewareState` / `MiddlewareResult`,
+  `FloatingBuilder`, every middleware constructor and option, and the library
+  itself. Roughly one public element in five was documented before, which put
+  the package under pub.dev's documentation threshold. The
+  `public_member_api_docs` lint is now on, so an undocumented public member
+  fails `flutter analyze`.
+- **Tests and the example import `package:material_ui/material_ui.dart`.**
+  Flutter 3.50 deprecated `package:flutter/material.dart`, which made
+  `flutter analyze` fail on current stable (12 infos, all in the example and
+  tests — `lib/` never imported it). `material_ui` is a **dev** dependency
+  only: running the tests or the example needs Flutter 3.47 or newer, using
+  the package does not, and the minimum SDK is unchanged.
+- **New: `test/design_system_neutral_test.dart`** — fails the suite if anything
+  under `lib/` imports Material or Cupertino (in-framework or standalone), or
+  if either becomes a runtime dependency. The package has always been headless;
+  now that is checked.
+- **`doc/API.md` no longer names versions.** It said `Offset4` was "kept until
+  v0.1.0" in one place and "scheduled for removal in 0.3.0" in another; the
+  first was two releases stale. Both now point at the roadmap, `doc/SPEC.md`
+  states the alias's obligation instead of a date, and
+  `docs_freshness_test.dart` rejects version literals in `doc/API.md` (full,
+  `v`-prefixed short, and SDK floors such as "Flutter 3.50").
+- `flutter_lints` 5 → 6 (two `unnecessary_underscores` fixes in the example
+  and tests).
+- The example's own smoke test looked for a title the app no longer has and
+  had been failing unnoticed, because CI only ran the package's tests. Fixed,
+  and CI now runs the example's tests too.
+
 ## 0.2.1
 
 Documentation hygiene — no behaviour changes.

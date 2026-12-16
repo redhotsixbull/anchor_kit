@@ -7,8 +7,12 @@ import '../middleware.dart';
 /// Writes `data['hide'] = {'referenceHidden': bool}`. `referenceHidden` is true
 /// once the anchor no longer overlaps the (padded) viewport.
 class Hide extends Middleware {
+  /// Creates a hide middleware that tests the anchor against the viewport
+  /// inset by [padding].
   Hide({this.padding = 0});
 
+  /// How far inside the viewport's edges the anchor has to reach to still
+  /// count as visible.
   final double padding;
 
   @override

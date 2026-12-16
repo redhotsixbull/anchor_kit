@@ -1,5 +1,5 @@
 import 'package:anchor_kit/anchor_kit.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Recipe: a form "select" field. It is deliberately placed near the bottom of
 /// the screen so the options list has to **flip** above the field, and the list

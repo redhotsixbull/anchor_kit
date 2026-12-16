@@ -1,6 +1,6 @@
 name: anchor_kit
 description: Headless anchor-positioning primitives for popovers, tooltips, dropdowns and menus. A Floating UI for Flutter.
-version: 0.2.1
+version: 0.2.2
 homepage: https://github.com/redhotsixbull/anchor_kit
 repository: https://github.com/redhotsixbull/anchor_kit
 issue_tracker: https://github.com/redhotsixbull/anchor_kit/issues
@@ -23,6 +23,10 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^5.0.0
+  flutter_lints: ^6.0.0
+  # Tests and README snippets mount the library inside a Material app. The
+  # library itself (lib/) depends on no design system — see
+  # test/design_system_neutral_test.dart.
+  material_ui: ^1.4.0
 
 flutter:

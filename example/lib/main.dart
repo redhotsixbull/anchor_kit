@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'recipes/dropdown_recipe.dart';
 import 'recipes/placement_playground.dart';
@@ -72,7 +72,7 @@ class HomePage extends StatelessWidget {
       appBar: AppBar(title: const Text('anchor_kit — recipes')),
       body: ListView.separated(
         itemCount: recipes.length,
-        separatorBuilder: (_, __) => const Divider(height: 1),
+        separatorBuilder: (_, _) => const Divider(height: 1),
         itemBuilder: (context, i) {
           final r = recipes[i];
           return ListTile(

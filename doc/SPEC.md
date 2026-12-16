@@ -45,6 +45,9 @@ PositionResult computePosition({anchor, floating, viewport, placement, middlewar
   `data['flipped'] = true`.
 - If **neither** side fully fits, keep whichever side overflows the viewport by
   the **least total amount** (never blindly keep the original).
+- Whatever earlier middleware added to the base offset (the `OffsetMiddleware`
+  gap, its cross-axis nudge) MUST be carried over to the flipped side, so the
+  floating box keeps its distance from the anchor after a flip.
 
 ## 5. Middleware — `Shift`
 
@@ -112,8 +115,8 @@ PositionResult computePosition({anchor, floating, viewport, placement, middlewar
 - `lib/` MUST NOT import Material or Cupertino — neither
   `package:flutter/material.dart` / `cupertino.dart` nor `package:material_ui`
   / `package:cupertino_ui` — and neither may be a runtime dependency.
-  `FloatingOverlay` builds on `package:flutter/widgets.dart` alone and draws
-  nothing of its own, so the package works the same under any design system
+  `FloatingOverlay` builds on the widgets layer alone (`widgets.dart`,
+  `scheduler.dart`) and draws nothing of its own, so the package works the same under any design system
   and does not raise a consumer's minimum Flutter version on a design
   library's behalf. Pinned by `test/design_system_neutral_test.dart`.
 

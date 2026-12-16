@@ -41,7 +41,11 @@ void main() {
       // scheduling the same removal for a different version. When something
       // is scheduled, link to doc/ROADMAP.md.
       final api = File('doc/API.md').readAsStringSync();
-      final pattern = RegExp(r'\bv?\d+\.\d+\.(?:\d+|x)(?:-dev\.\d+)?\b');
+      // Full versions (`0.3.0`), tagged short ones (`v0.3`), and SDK floors
+      // (`Flutter 3.50`) — all of them go stale.
+      final pattern = RegExp(
+        r'\b\d+\.\d+\.(?:\d+|x)\b|\bv\d+\.\d+\b|\b(?:Flutter|Dart|version)\s+\d+\.\d+',
+      );
       final offenders = <String>[
         for (final line in api.split('\n'))
           if (pattern.hasMatch(line)) line.trim(),

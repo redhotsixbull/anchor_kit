@@ -223,6 +223,35 @@ void main() {
       expect(result.placement, Placement.bottom);
       expect(result.offset.dx + 120, lessThanOrEqualTo(400 - 8 + 0.001));
     });
+
+    test('flip keeps the gap an earlier offset opened', () {
+      // The README's own pipeline. Anchor near the bottom: `bottom` doesn't
+      // fit, so Flip moves to `top` — and the 8px gap must move with it, not
+      // snap back to flush against the anchor.
+      const anchor = Rect.fromLTWH(100, 700, 50, 20);
+      final result = computePosition(
+        anchor: anchor,
+        floating: const Size(100, 100),
+        viewport: viewport,
+        placement: Placement.bottom,
+        middleware: [OffsetMiddleware(8), Flip()],
+      );
+      expect(result.placement, Placement.top);
+      expect(result.offset.dy, anchor.top - 100 - 8);
+    });
+
+    test('flip carries a cross-axis offset across sides', () {
+      const anchor = Rect.fromLTWH(100, 700, 50, 20);
+      final result = computePosition(
+        anchor: anchor,
+        floating: const Size(100, 100),
+        viewport: viewport,
+        placement: Placement.bottomStart,
+        middleware: [OffsetMiddleware(8, crossAxis: 5), Flip()],
+      );
+      expect(result.placement, Placement.topStart);
+      expect(result.offset, Offset(anchor.left + 5, anchor.top - 100 - 8));
+    });
   });
 
   group('SizeMiddleware', () {
@@ -384,6 +413,47 @@ void main() {
   });
 
   group('FloatingOverlay widget', () {
+    testWidgets('positions correctly in an Overlay that is not at the origin',
+        (tester) async {
+      // An Overlay inset from the screen (a side panel, a nested Navigator):
+      // the anchor is measured globally, so placing the floating element with
+      // those numbers inside the Overlay shifts it by the Overlay's own offset.
+      const anchorKey = ValueKey('anchor');
+      const floatingKey = ValueKey('floating');
+      await tester.pumpWidget(
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: Padding(
+            padding: const EdgeInsets.only(left: 100, top: 50),
+            child: Overlay(
+              initialEntries: [
+                OverlayEntry(
+                  builder: (_) => Align(
+                    alignment: Alignment.topLeft,
+                    child: FloatingOverlay(
+                      isOpen: true,
+                      placement: Placement.bottomStart,
+                      floating: (_, _) => const SizedBox(
+                          key: floatingKey, width: 60, height: 30),
+                      child: const SizedBox(
+                          key: anchorKey, width: 80, height: 20),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final anchor = tester.getRect(find.byKey(anchorKey));
+      final floating = tester.getRect(find.byKey(floatingKey));
+      expect(anchor.topLeft, const Offset(100, 50), reason: 'precondition');
+      expect(floating.topLeft, anchor.bottomLeft,
+          reason: 'bottomStart sits flush under the anchor, in screen space');
+    });
+
     testWidgets('renders the floating child near the anchor when open',
         (tester) async {
       await tester.pumpWidget(

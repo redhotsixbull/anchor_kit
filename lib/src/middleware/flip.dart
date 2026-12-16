@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import '../middleware.dart';
+import 'reproject.dart';
 
 /// Flips the placement to the opposite side when the floating element would
 /// overflow the viewport on its current side.
@@ -11,6 +12,10 @@ import '../middleware.dart';
 ///   * Otherwise the opposite side is tried; if it fully fits, we flip to it.
 ///   * If *neither* side fully fits, we keep whichever side overflows the
 ///     viewport by the least amount (rather than blindly keeping the original).
+///
+/// Whatever earlier middleware added on top of the base position — the gap
+/// from `OffsetMiddleware`, its cross-axis nudge — is carried over to the
+/// flipped side, so a flipped element keeps its distance from the anchor.
 class Flip extends Middleware {
   /// Creates a flip middleware that treats the viewport as [padding] smaller on
   /// every side.
@@ -36,7 +41,9 @@ class Flip extends Middleware {
     }
 
     final flipped = state.placement.flipSide();
-    final flippedOffset = state.recompute(flipped);
+    final priorDelta = state.offset - state.recompute(state.placement);
+    final flippedOffset = state.recompute(flipped) +
+        reprojectDelta(priorDelta, state.placement.side, flipped.side);
     final flippedRect = flippedOffset & state.floating;
 
     if (_fullyInside(flippedRect, viewport)) {
